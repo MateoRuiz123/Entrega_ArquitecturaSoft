@@ -1,0 +1,143 @@
+[
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Servicio Generación de Guías",
+    "version": "1.0.0",
+    "description": "Genera guías de envío para clientes logísticos. Crea el número de guía único y asigna rastreo.",
+    "endpoint": "http://api.logistica.com/guias",
+    "owner": "Mateo Rivera",
+    "team": "Equipo Logística",
+    "status": "active",
+    "methods": [
+      {
+        "name": "generateGuide",
+        "type": "POST",
+        "description": "Genera una nueva guía de envío",
+        "request": {
+          "customerId": "string",
+          "origin": "string",
+          "destination": "string",
+          "weight": "number",
+          "serviceType": "string (estándar|express|cargo)"
+        },
+        "response": {
+          "guideNumber": "string",
+          "status": "string (creada)",
+          "createdAt": "date",
+          "estimatedDelivery": "date"
+        }
+      },
+      {
+        "name": "getGuide",
+        "type": "GET",
+        "description": "Obtiene los detalles de una guía existente",
+        "request": {
+          "guideId": "string"
+        },
+        "response": {
+          "guideNumber": "string",
+          "customer": "object",
+          "routes": "array",
+          "status": "string"
+        }
+      }
+    ],
+    "documentation": "https://confluence.logistica.com/guias",
+    "createdAt": "2026-03-15T08:00:00Z",
+    "updatedAt": "2026-03-15T08:00:00Z"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440001",
+    "name": "Servicio Cálculo de Tarifas",
+    "version": "1.0.0",
+    "description": "Calcula las tarifas de envío basándose en origen, destino, peso y tipo de servicio. Incluye impuestos y descuentos.",
+    "endpoint": "http://api.logistica.com/tarifas",
+    "owner": "Julián Zapata",
+    "team": "Equipo Logística",
+    "status": "deprecated",
+    "methods": [
+      {
+        "name": "calculateTariff",
+        "type": "POST",
+        "description": "Calcula la tarifa de envío",
+        "request": {
+          "origin": "string (ciudad)",
+          "destination": "string (ciudad)",
+          "weight": "number (kg)",
+          "serviceType": "string (estándar|express|cargo)",
+          "insurance": "boolean"
+        },
+        "response": {
+          "baseTariff": "number",
+          "taxes": "number",
+          "discount": "number",
+          "totalTariff": "number",
+          "currency": "string (COP)",
+          "estimatedDays": "number"
+        }
+      },
+      {
+        "name": "getTariffHistory",
+        "type": "GET",
+        "description": "Obtiene el historial de cálculos de tarifas",
+        "request": {
+          "limit": "number",
+          "offset": "number"
+        },
+        "response": {
+          "history": "array",
+          "total": "number",
+          "page": "number"
+        }
+      }
+    ],
+    "documentation": "https://confluence.logistica.com/tarifas",
+    "createdAt": "2026-03-15T09:30:00Z",
+    "updatedAt": "2026-04-12T17:34:38.405Z"
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440002",
+    "name": "Servicio Seguimiento de Envíos",
+    "version": "1.0.0",
+    "description": "Rastrea envíos en tiempo real. Proporciona ubicación actual, historial de eventos y estimado de entrega.",
+    "endpoint": "http://api.logistica.com/tracking",
+    "owner": "Jeidy Borja",
+    "team": "Equipo Logística",
+    "status": "maintenance",
+    "methods": [
+      {
+        "name": "trackShipment",
+        "type": "GET",
+        "description": "Obtiene el estado actual del envío",
+        "request": {
+          "shipmentId": "string (guideNumber)",
+          "format": "string (json|xml)"
+        },
+        "response": {
+          "shipmentId": "string",
+          "status": "string (en tránsito|entregado|pendiente|devuelto)",
+          "currentLocation": "object",
+          "lastUpdate": "date",
+          "events": "array",
+          "estimatedDelivery": "date"
+        }
+      },
+      {
+        "name": "getTrackingHistory",
+        "type": "GET",
+        "description": "Obtiene el historial completo de movimientos",
+        "request": {
+          "shipmentId": "string"
+        },
+        "response": {
+          "shipmentId": "string",
+          "timeline": "array",
+          "totalEvents": "number"
+        }
+      }
+    ],
+    "documentation": "https://confluence.logistica.com/tracking",
+    "createdAt": "2026-03-20T10:15:00Z",
+    "updatedAt": "2026-04-12T17:34:32.542Z"
+  }
+]

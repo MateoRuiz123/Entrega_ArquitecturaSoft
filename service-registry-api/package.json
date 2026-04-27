@@ -1,0 +1,24 @@
+{
+  "name": "service-registry-api",
+  "version": "1.0.0",
+  "description": "Service Registry - Registro centralizado de servicios SOA",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js"
+  },
+  "keywords": [
+    "SOA",
+    "Service Registry",
+    "Service Discovery",
+    "Architecture"
+  ],
+  "author": "Grupo 23",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0"
+  }
+}
