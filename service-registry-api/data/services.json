@@ -139,5 +139,28 @@
     "documentation": "https://confluence.logistica.com/tracking",
     "createdAt": "2026-03-20T10:15:00Z",
     "updatedAt": "2026-04-12T17:34:32.542Z"
+  },
+  {
+    "id": "fedecb8b-0823-44a8-be8d-0c717e9fed69",
+    "name": "Servicio de usuarios",
+    "version": "1.0",
+    "description": "Registra los peajes pagadas durante los viajes de la compañia y hace un reporte a final de mes o segun el rango de fecha que se le pase a la api",
+    "endpoint": "http://api.logistica.com/peajes-carretera",
+    "owner": "Manolo Peña",
+    "team": "Facturación",
+    "status": "active",
+    "methods": [
+      {
+        "name": "generarReporte",
+        "type": "GET",
+        "description": "Genera un reporte de los último 30 dias",
+        "response": {
+          "reportePDFBase64": "Base64......"
+        }
+      }
+    ],
+    "documentation": "",
+    "createdAt": "2026-04-27T18:15:30.327Z",
+    "updatedAt": "2026-04-27T18:15:30.327Z"
   }
 ]
